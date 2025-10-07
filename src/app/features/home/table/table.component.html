@@ -1,0 +1,38 @@
+<table class="table-container">
+    <thead>
+        <tr>
+            <th >Logo</th>
+            <th >Nombre del producto</th>
+            <th >Descripción</th>
+            <th >Fecha de liberación</th>
+            <th >Fecha de reestructuración</th>
+        </tr>
+    </thead>       
+    <tbody> 
+        @if (products() && products()!.length > 0) {    
+            @for( product of products(); track product.id){
+                <tr>
+                    <td class="logo">
+                        <img class='logo-circle' [src]="product.logo" alt="Logo" />
+                    </td>
+                    <td class="row">{{ product.name }}</td>
+                    <td class="row">{{ product.description }}</td>
+                    <td class="row">{{ product.date_release | date:'shortDate'}}</td>
+                    <td class="row">{{ product.date_revision | date:'shortDate'}}</td>
+                    <td> <app-menu [id]="product.id" [name]="product.name"/> </td>
+                </tr>
+            }
+        } @else {
+            <tr> 
+                <td colspan="6">
+                    <p class="no-found-message">No se encontraron productos. </p>
+                </td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="6"> <app-pagination [resultsNumber]="products().length" /> </td>
+        </tr>
+    </tfoot>
+</table>

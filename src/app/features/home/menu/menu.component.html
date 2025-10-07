@@ -1,0 +1,17 @@
+<div class="menu-container">
+    <button  class="menu-button" (click)="toggleMenu()"> ⋮ </button>
+    @if (showMenu()) {
+        <div class="dropdown-menu">
+            <button (click)="onEdit()">Editar</button>
+            <button (click)="toggleModal()">Eliminar</button>
+        </div>
+    }
+    <app-modal [(isOpen)]="showModal">
+      <p>Estas seguro de eliminar el producto <strong>{{productName()}}</strong></p>
+
+      <div class="modal-actions">
+        <button class="cancel" (click)="closeModal()">Cancel</button>
+        <button class="confirm" (click)="onDelete()">Confirm</button>
+      </div>
+    </app-modal>
+</div>

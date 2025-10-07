@@ -1,0 +1,18 @@
+<div>
+    @if(isFetching() && !error()){
+        <p>Cargando products...</p>
+    }
+
+    @if (error()) {
+        <p>{{error()}}</p>
+    }
+
+    <div>
+        <div class="controllers">
+            <app-search/>
+            <button class="add-button" (click)="navigateToForm()">Agregar</button>
+        </div>
+
+        <app-table [products]="products()"></app-table>
+    </div>
+</div>

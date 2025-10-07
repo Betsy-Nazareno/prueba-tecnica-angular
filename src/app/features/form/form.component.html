@@ -1,0 +1,106 @@
+<div class="form-container">
+    <h2 class="title">Formulario de Registro</h2>
+    <hr/>
+
+    <form class="registro-form" [formGroup]="productForm" (ngSubmit)="onSubmit()">
+      <div class="row">
+        <div class="form-field">
+          <label for="id">ID</label>
+          <input 
+            id="id" 
+            name="id" 
+            type="text" 
+            formControlName="id"            
+            [class.inputerror]="isInvalidField('id')"
+          />
+          @if(isInvalidField('id')){
+            <div class="error-msg">{{getFormErrorMessage('id')}}</div>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="name">Nombre</label>
+          <input 
+            id="name" 
+            name="name" 
+            type="text" 
+            formControlName="name"            
+            [class.inputerror]="isInvalidField('name')"
+          />
+          @if(isInvalidField('name')){
+            <div class="error-msg">{{getFormErrorMessage('name')}}</div>
+          }
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="form-field">
+          <label for="description">Descripción</label>
+          <textarea 
+            id="description" 
+            name="description" 
+            rows="2" 
+            formControlName="description"            
+            [class.inputerror]="isInvalidField('description')"
+          ></textarea>
+          @if(isInvalidField('description')){
+            <div class="error-msg">{{getFormErrorMessage('description')}}</div>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="logo">Logo</label>
+          <input 
+            id="logo" 
+            name="logo" 
+            type="text" 
+            formControlName="logo"            
+            [class.inputerror]="isInvalidField('logo')"
+          />
+          @if(isInvalidField('logo')){
+            <div class="error-msg">{{getFormErrorMessage('logo')}}</div>
+          }
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="form-field">
+          <label for="date_release">Fecha Liberación</label>
+          <input 
+            id="date_release" 
+            name="date_release" 
+            type="date" 
+            formControlName="date_release" 
+            [class.inputerror]="isInvalidField('date_release')"
+          />
+          @if(isInvalidField('date_release')){
+            <div class="error-msg">{{getFormErrorMessage('date_release')}}</div>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="date_revision">Fecha Revisión</label>
+          <input 
+            id="date_revision" 
+            name="date_revision" 
+            type="date"  
+            formControlName="date_revision"
+            [class.inputerror]="isInvalidField('date_revision')"
+          />
+          @if(isInvalidField('date_revision')){
+            <div class="error-msg">{{getFormErrorMessage('date_revision')}}</div>
+          }
+        </div>
+      </div>
+
+      @if(yearsAreInvalid()){
+        <div class="error-msg" style="text-align: center;">{{getYearsErrorMessage()}}</div>
+      }
+
+
+      <div class="actions">
+        <button type="reset" class="btn secondary" (click)="restart()">Reiniciar</button>
+        <button type="submit" class="btn primary">Enviar</button>
+      </div>
+    </form>
+</div>

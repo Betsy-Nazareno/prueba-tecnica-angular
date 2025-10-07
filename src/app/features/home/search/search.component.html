@@ -1,0 +1,6 @@
+<input 
+  placeholder="Search..." 
+  class="search-input" 
+  [value]="searchedProduct()" 
+  (input)="searchedProduct.set($any($event.target).value)"
+/>

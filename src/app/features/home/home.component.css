@@ -1,0 +1,15 @@
+
+.controllers{
+  display: flex;
+  justify-content: space-between;
+}
+
+.add-button{
+  background-color: rgba(241, 185, 1, 0.993);
+  border: 0;
+  font-weight: 600;
+  font-family: "Inter", sans-serif;
+  margin-bottom: 10px;
+  padding: 10px  20px;
+  cursor: pointer;
+}

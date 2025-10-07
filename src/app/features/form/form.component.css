@@ -1,0 +1,117 @@
+.form-container{
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  min-width: 60vw;
+  max-width: 1000px;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-family: "Inter", sans-serif;
+  font-size: 0.9rem;
+  padding-top: 15px;
+  padding-bottom: 25px;
+}
+
+.registro-page{
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #f7f8fa 0%, #f1f3f6 100%);
+  padding: 40px 16px;
+}
+
+
+
+.title{
+  text-align:center;
+  margin: 6px 0 26px;
+  font-size: 20px;
+  color: #223;
+}
+
+.registro-form .row{
+    margin-top: 20px;
+    margin-left: 20px;
+    margin-right: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 28px;
+    margin-bottom: 14px;
+}
+
+.form-field{
+  display:flex;
+  flex-direction: column;
+}
+.form-field label{
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.form-field input[type="text"],
+.form-field input[type="date"],
+.form-field select,
+.form-field textarea{
+  height: 40px;
+  padding: 8px 12px;
+  border: 1px solid;
+  border-radius: 6px;
+  outline: none;
+  font-size: 14px;
+  background: #fff;
+  transition: border-color .15s, box-shadow .15s;
+}
+.form-field textarea{
+  height: auto;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  resize: vertical;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus{
+  border-color: #c7d7ef;
+  box-shadow: 0 2px 6px rgba(43,108,176,0.06);
+}
+
+.actions{
+  display:flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 18px;
+}
+.btn{
+  min-width: 120px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-size: 14px;
+}
+.btn.secondary{
+  background: #f1f5f9;
+  color: #374151;
+  border-color: #e6e9ee;
+}
+.btn.primary{
+  background-color: rgba(241, 185, 1, 0.993);
+  color: #111;
+  box-shadow: 0 6px 12px rgba(245,201,74,0.18);
+  border-color: rgba(0,0,0,0.04);
+}
+
+.btn.secondary:hover{ transform: translateY(-1px); }
+.btn.primary:hover{ transform: translateY(-1px); filter: brightness(.98); }
+
+.error-msg{
+  margin-top: 6px;
+  font-size: 12px;
+  color: red
+}
+
+.inputerror{
+  border: 1px solid red !important;
+}

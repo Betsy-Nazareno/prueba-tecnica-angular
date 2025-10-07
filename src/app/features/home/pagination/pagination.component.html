@@ -1,0 +1,13 @@
+<div class="footer-table">
+    <span>{{resultsNumber()}} Resultados</span>
+    <div>
+        <button class="pagination-btn" (click)="onPreviousPage()" [disabled]="page() === 1">◀</button>
+        <select [value]="itemsPerPage()" (change)="onItemsPerPageChange($event)">
+            <option>5</option>
+            <option>10</option>
+            <option>20</option>
+        </select>
+        <button class="pagination-btn" (click)="onNextPage()" [disabled]="!this.productsService.hasMoreContent()">▶</button>
+    </div>
+</div>
+  
